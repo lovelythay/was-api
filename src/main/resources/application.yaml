@@ -1,3 +1,12 @@
 spring:
+  config:
+    import: optional:file:.env[.properties]
   application:
     name: was-transporte
+  datasource:
+    url: jdbc:postgresql://localhost:5433/${DB_NAME}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update
