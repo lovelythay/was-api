@@ -2,6 +2,7 @@ package br.com.alves.thaynara.was.handler;
 
 import br.com.alves.thaynara.was.exception.DuplicateResourceException;
 import br.com.alves.thaynara.was.exception.ExceptionDetails;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -18,4 +19,10 @@ public class RestExceptionHandler {
                 "check the documentation").status(HttpStatus.CONFLICT.value()).details(dre.getMessage())
                 .developerMessage(dre.getClass().getName()).timestamp(LocalDateTime.now()).build(),HttpStatus.CONFLICT);
     };
+
+    public ResponseEntity<ExceptionDetails> handlerDataIntegrityViolationException(DataIntegrityViolationException dive){
+        return new ResponseEntity<>(ExceptionDetails.builder().title("Data Integrity Violation Exception," +
+                " check the documentation").status(HttpStatus.CONFLICT.value()).details(dive.getMessage())
+                .developerMessage(dive.getClass().getName()).timestamp(LocalDateTime.now()).build(),HttpStatus.CONFLICT);
+    }
 }
