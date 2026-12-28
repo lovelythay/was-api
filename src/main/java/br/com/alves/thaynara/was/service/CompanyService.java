@@ -16,6 +16,7 @@ import java.util.List;
 public class CompanyService {
 
     private final CompanyRepository companyRepository;
+    private final CompanyMapper companyMapper;
 
     public CompanyBodyResponse save(CompanyPostBodyRequest companyPostBodyRequest) {
 
@@ -24,14 +25,16 @@ public class CompanyService {
         if (companyRepository.existsByCnpj(cnpjUnformatted)){
             throw new DuplicateResourceException("CNPJ already registered");
         }
-        return CompanyMapper.INSTANCE.toCompanyBodyResponse(companyRepository.save(CompanyMapper.INSTANCE.toCompany(companyPostBodyRequest)));
+
+
+        return companyMapper.toCompanyBodyResponse(companyRepository.save(companyMapper.toCompany(companyPostBodyRequest)));
     }
 
     public List<CompanyBodyResponse> listAll (){
-        return this.companyRepository.findAll().stream().map(CompanyMapper.INSTANCE::toCompanyBodyResponse).toList();
+        return this.companyRepository.findAll().stream().map(companyMapper::toCompanyBodyResponse).toList();
     }
 
     public CompanyBodyResponse findByIdOrThrowResourceNotFoundException(Long id){
-        return CompanyMapper.INSTANCE.toCompanyBodyResponse(this.companyRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Company not found")));
+        return companyMapper.toCompanyBodyResponse(this.companyRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Company not found")));
     }
 }
