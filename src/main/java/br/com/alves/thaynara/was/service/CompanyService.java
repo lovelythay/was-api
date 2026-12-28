@@ -28,4 +28,7 @@ public class CompanyService {
         return CompanyMapper.INSTANCE.toCompanyBodyResponse(companyRepository.save(CompanyMapper.INSTANCE.toCompany(companyPostBodyRequest)));
     }
 
+    public List<CompanyBodyResponse> listAll (){
+        return this.companyRepository.findAll().stream().map(CompanyMapper.INSTANCE::toCompanyBodyResponse).toList();
+    }
 }
