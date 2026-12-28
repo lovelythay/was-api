@@ -50,4 +50,11 @@ public class CompanyService {
 
        return companyMapper.toCompanyBodyResponse(this.companyRepository.save(companyMapper.updateCompany(company,companyPutBodyRequest)));
     }
+
+    public void delete (Long id){
+
+        Company company = findByIdOrThrowResourceNotFoundException(id);
+
+        this.companyRepository.delete(company);
+    }
 }
