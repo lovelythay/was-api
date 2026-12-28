@@ -1,10 +1,12 @@
 package br.com.alves.thaynara.was.service;
 
+import br.com.alves.thaynara.was.domain.Company;
 import br.com.alves.thaynara.was.exception.DuplicateResourceException;
 import br.com.alves.thaynara.was.exception.ResourceNotFoundException;
 import br.com.alves.thaynara.was.mapper.CompanyMapper;
 import br.com.alves.thaynara.was.repository.CompanyRepository;
 import br.com.alves.thaynara.was.requests.company.CompanyPostBodyRequest;
+import br.com.alves.thaynara.was.requests.company.CompanyPutBodyRequest;
 import br.com.alves.thaynara.was.util.DocumentFormatter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -40,5 +42,12 @@ public class CompanyService {
 
     public CompanyBodyResponse findById(Long id){
         return companyMapper.toCompanyBodyResponse(findByIdOrThrowResourceNotFoundException(id));
+    }
+
+   public CompanyBodyResponse replace (Long id, CompanyPutBodyRequest companyPutBodyRequest){
+
+       Company company = findByIdOrThrowResourceNotFoundException(id);
+
+       return companyMapper.toCompanyBodyResponse(this.companyRepository.save(companyMapper.updateCompany(company,companyPutBodyRequest)));
     }
 }
