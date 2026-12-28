@@ -1,0 +1,28 @@
+package br.com.alves.thaynara.was.service;
+
+import br.com.alves.thaynara.was.exception.DuplicateResourceException;
+import br.com.alves.thaynara.was.mapper.CompanyMapper;
+import br.com.alves.thaynara.was.repository.CompanyRepository;
+import br.com.alves.thaynara.was.domain.Company;
+import br.com.alves.thaynara.was.requests.company.CompanyPostBodyRequest;
+import br.com.alves.thaynara.was.util.DocumentFormatter;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+
+@Service
+@RequiredArgsConstructor
+public class CompanyService {
+
+    private final CompanyRepository companyRepository;
+
+    public Company save(CompanyPostBodyRequest companyPostBodyRequest) {
+
+        String cnpjUnformatted = DocumentFormatter.unformat(companyPostBodyRequest.cnpj());
+
+        if (companyRepository.existsByCnpj(cnpjUnformatted)){
+            throw new DuplicateResourceException("CNPJ already registered");
+        }
+        return companyRepository.save(CompanyMapper.INSTANCE.toCompany(companyPostBodyRequest));
+    }
+}
