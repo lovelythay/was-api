@@ -1,6 +1,7 @@
 package br.com.alves.thaynara.was.controller;
 
 import br.com.alves.thaynara.was.requests.company.CompanyPostBodyRequest;
+import br.com.alves.thaynara.was.requests.company.CompanyPutBodyRequest;
 import br.com.alves.thaynara.was.service.CompanyService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -29,5 +30,11 @@ public class CompanyController {
     @GetMapping("/{id}")
     public ResponseEntity<CompanyBodyResponse> findById (@PathVariable Long id){
         return ResponseEntity.ok(companyService.findById(id));
+    }
+
+   @PutMapping("/{id}")
+    public ResponseEntity<CompanyBodyResponse> replace (@PathVariable Long id, @RequestBody CompanyPutBodyRequest
+            companyPutBodyRequest){
+        return ResponseEntity.ok(companyService.replace(id, companyPutBodyRequest));
     }
 }
