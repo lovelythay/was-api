@@ -5,10 +5,8 @@ import br.com.alves.thaynara.was.requests.company.CompanyPostBodyRequest;
 import br.com.alves.thaynara.was.service.CompanyService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import responses.CompanyBodyResponse;
 
 @RestController
 @RequestMapping("/api/companies")
@@ -18,7 +16,8 @@ public class CompanyController {
     private final CompanyService companyService;
 
     @PostMapping
-    public ResponseEntity<Company> save (@RequestBody CompanyPostBodyRequest companyPostBodyRequest){
+    public ResponseEntity<CompanyBodyResponse> save (@RequestBody CompanyPostBodyRequest companyPostBodyRequest){
         return ResponseEntity.ok(companyService.save(companyPostBodyRequest));
     }
+
 }
