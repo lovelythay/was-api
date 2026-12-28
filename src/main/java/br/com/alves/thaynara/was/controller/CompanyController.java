@@ -4,7 +4,7 @@ import br.com.alves.thaynara.was.requests.company.CompanyPostBodyRequest;
 import br.com.alves.thaynara.was.requests.company.CompanyPutBodyRequest;
 import br.com.alves.thaynara.was.service.CompanyService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpStatus;import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import br.com.alves.thaynara.was.responses.CompanyBodyResponse;
 
@@ -36,5 +36,11 @@ public class CompanyController {
     public ResponseEntity<CompanyBodyResponse> replace (@PathVariable Long id, @RequestBody CompanyPutBodyRequest
             companyPutBodyRequest){
         return ResponseEntity.ok(companyService.replace(id, companyPutBodyRequest));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete (@PathVariable Long id){
+        companyService.delete(id);
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 }
