@@ -19,7 +19,7 @@ public class Company {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(length = 18, nullable = false)
+    @Column(length = 18, nullable = false, unique = true)
     private String cnpj;
 
     @Column(length = 50, nullable = false)
