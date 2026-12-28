@@ -1,12 +1,11 @@
 package br.com.alves.thaynara.was.controller;
 
-import br.com.alves.thaynara.was.domain.Company;
 import br.com.alves.thaynara.was.requests.company.CompanyPostBodyRequest;
 import br.com.alves.thaynara.was.service.CompanyService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import responses.CompanyBodyResponse;
+import br.com.alves.thaynara.was.responses.CompanyBodyResponse;
 
 import java.util.List;
 
@@ -25,6 +24,11 @@ public class CompanyController {
     @GetMapping
     public ResponseEntity<List<CompanyBodyResponse>> list (){
         return ResponseEntity.ok(companyService.listAll());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<CompanyBodyResponse> findById (@PathVariable Long id){
+        return ResponseEntity.ok(companyService.findByIdOrThrowResourceNotFoundException(id));
     }
 
 }
