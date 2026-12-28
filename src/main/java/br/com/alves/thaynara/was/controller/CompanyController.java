@@ -10,7 +10,7 @@ import br.com.alves.thaynara.was.responses.CompanyBodyResponse;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/companies")
+@RequestMapping("/api/v1/companies")
 @RequiredArgsConstructor
 public class CompanyController {
 
@@ -30,5 +30,4 @@ public class CompanyController {
     public ResponseEntity<CompanyBodyResponse> findById (@PathVariable Long id){
         return ResponseEntity.ok(companyService.findByIdOrThrowResourceNotFoundException(id));
     }
-
 }
