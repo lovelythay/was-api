@@ -4,7 +4,7 @@ import br.com.alves.thaynara.was.domain.Company;
 import br.com.alves.thaynara.was.requests.company.CompanyPostBodyRequest;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
-import responses.CompanyBodyResponse;
+import br.com.alves.thaynara.was.responses.CompanyBodyResponse;
 
 @Mapper(componentModel = "spring")
 public abstract class CompanyMapper {
