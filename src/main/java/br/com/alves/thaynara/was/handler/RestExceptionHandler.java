@@ -1,0 +1,21 @@
+package br.com.alves.thaynara.was.handler;
+
+import br.com.alves.thaynara.was.exception.DuplicateResourceException;
+import br.com.alves.thaynara.was.exception.ExceptionDetails;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+
+import java.time.LocalDateTime;
+
+@ControllerAdvice
+public class RestExceptionHandler {
+
+    @ExceptionHandler(DuplicateResourceException.class)
+    public ResponseEntity<ExceptionDetails> handlerDuplicateResourceException(DuplicateResourceException dre){
+        return new ResponseEntity<>(ExceptionDetails.builder().title("Duplicate Resource Exception, " +
+                "check the documentation").status(HttpStatus.CONFLICT.value()).details(dre.getMessage())
+                .developerMessage(dre.getClass().getName()).timestamp(LocalDateTime.now()).build(),HttpStatus.CONFLICT);
+    };
+}
