@@ -2,6 +2,7 @@ package br.com.alves.thaynara.was.handler;
 
 import br.com.alves.thaynara.was.exception.DuplicateResourceException;
 import br.com.alves.thaynara.was.exception.ExceptionDetails;
+import br.com.alves.thaynara.was.exception.ResourceNotFoundException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -25,5 +26,12 @@ public class RestExceptionHandler {
         return new ResponseEntity<>(ExceptionDetails.builder().title("Data Integrity Violation Exception," +
                 " check the documentation").status(HttpStatus.CONFLICT.value()).details(dive.getMessage())
                 .developerMessage(dive.getClass().getName()).timestamp(LocalDateTime.now()).build(),HttpStatus.CONFLICT);
+    }
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<ExceptionDetails> handlerResourceNotFoundException(ResourceNotFoundException rnfe){
+        return new ResponseEntity<>(ExceptionDetails.builder().title("Resource Not Found Exception," +
+                        " check the documentation").status(HttpStatus.NOT_FOUND.value()).details(rnfe.getMessage())
+                .developerMessage(rnfe.getClass().getName()).timestamp(LocalDateTime.now()).build(),HttpStatus.NOT_FOUND);
     }
 }
