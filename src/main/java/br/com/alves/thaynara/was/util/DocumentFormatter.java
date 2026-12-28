@@ -9,7 +9,7 @@ public final class DocumentFormatter {
     public static String unformat (String document){
         return document == null ? null : document.replaceAll("[^0-9A-Za-z]","").toUpperCase();
     }
-    public String format (String document){
+    public static String format (String document){
         String clean = unformat(document);
         if (clean == null) return null;
 
