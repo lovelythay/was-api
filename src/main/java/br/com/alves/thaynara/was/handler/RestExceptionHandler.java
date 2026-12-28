@@ -20,6 +20,7 @@ public class RestExceptionHandler {
                 .developerMessage(dre.getClass().getName()).timestamp(LocalDateTime.now()).build(),HttpStatus.CONFLICT);
     };
 
+    @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ExceptionDetails> handlerDataIntegrityViolationException(DataIntegrityViolationException dive){
         return new ResponseEntity<>(ExceptionDetails.builder().title("Data Integrity Violation Exception," +
                 " check the documentation").status(HttpStatus.CONFLICT.value()).details(dive.getMessage())
