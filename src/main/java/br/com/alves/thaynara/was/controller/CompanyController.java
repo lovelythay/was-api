@@ -28,6 +28,6 @@ public class CompanyController {
 
     @GetMapping("/{id}")
     public ResponseEntity<CompanyBodyResponse> findById (@PathVariable Long id){
-        return ResponseEntity.ok(companyService.findByIdOrThrowResourceNotFoundException(id));
+        return ResponseEntity.ok(companyService.findById(id));
     }
 }
