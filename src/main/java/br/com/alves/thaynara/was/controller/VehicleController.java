@@ -1,0 +1,21 @@
+package br.com.alves.thaynara.was.controller;
+
+import br.com.alves.thaynara.was.requests.vehicle.VehiclePostBodyRequest;
+import br.com.alves.thaynara.was.responses.VehicleBodyResponse;
+import br.com.alves.thaynara.was.service.VehicleService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/v1/vehicles")
+@RequiredArgsConstructor
+public class VehicleController {
+
+    private final VehicleService vehicleService;
+
+    @PostMapping
+    public ResponseEntity<VehicleBodyResponse> save (@RequestBody VehiclePostBodyRequest vehiclePostBodyRequest){
+        return ResponseEntity.ok(vehicleService.save(vehiclePostBodyRequest));
+    }
+}
