@@ -30,4 +30,9 @@ public class VehicleController {
     public ResponseEntity<VehicleBodyResponse> findById (@PathVariable Long id){
         return ResponseEntity.ok(vehicleService.findById(id));
     }
+
+    @GetMapping("/company/{id}")
+    public ResponseEntity<List<VehicleBodyResponse>> findByCompany (@PathVariable Long id){
+        return ResponseEntity.ok(vehicleService.findByCompany(id));
+    }
 }
