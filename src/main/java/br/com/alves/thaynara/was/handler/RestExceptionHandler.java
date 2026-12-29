@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import java.time.LocalDateTime;
 
@@ -33,5 +34,12 @@ public class RestExceptionHandler {
         return new ResponseEntity<>(ExceptionDetails.builder().title("Resource Not Found Exception," +
                         " check the documentation").status(HttpStatus.NOT_FOUND.value()).details(rnfe.getMessage())
                 .developerMessage(rnfe.getClass().getName()).timestamp(LocalDateTime.now()).build(),HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ExceptionDetails> handlerMethodArgumentTypeMismatchException(MethodArgumentTypeMismatchException matme){
+        return new ResponseEntity<>(ExceptionDetails.builder().title("Method Argument Type Mismatch Exception," +
+                        " check the documentation").status(HttpStatus.BAD_REQUEST.value()).details(matme.getMessage())
+                .developerMessage(matme.getClass().getName()).timestamp(LocalDateTime.now()).build(),HttpStatus.BAD_REQUEST);
     }
 }
