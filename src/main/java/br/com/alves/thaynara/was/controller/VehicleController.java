@@ -7,6 +7,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/v1/vehicles")
 @RequiredArgsConstructor
@@ -17,5 +19,10 @@ public class VehicleController {
     @PostMapping
     public ResponseEntity<VehicleBodyResponse> save (@RequestBody VehiclePostBodyRequest vehiclePostBodyRequest){
         return ResponseEntity.ok(vehicleService.save(vehiclePostBodyRequest));
+    }
+
+    @GetMapping
+    public ResponseEntity<List<VehicleBodyResponse>> list (){
+        return ResponseEntity.ok(vehicleService.listAll());
     }
 }
