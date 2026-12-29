@@ -25,4 +25,9 @@ public class VehicleController {
     public ResponseEntity<List<VehicleBodyResponse>> list (){
         return ResponseEntity.ok(vehicleService.listAll());
     }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<VehicleBodyResponse> findById (@PathVariable Long id){
+        return ResponseEntity.ok(vehicleService.findById(id));
+    }
 }
