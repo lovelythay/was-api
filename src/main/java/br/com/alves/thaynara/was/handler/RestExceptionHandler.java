@@ -3,9 +3,11 @@ package br.com.alves.thaynara.was.handler;
 import br.com.alves.thaynara.was.exception.DuplicateResourceException;
 import br.com.alves.thaynara.was.exception.ExceptionDetails;
 import br.com.alves.thaynara.was.exception.ResourceNotFoundException;
+import org.apache.coyote.BadRequestException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
@@ -41,5 +43,12 @@ public class RestExceptionHandler {
         return new ResponseEntity<>(ExceptionDetails.builder().title("Method Argument Type Mismatch Exception," +
                         " check the documentation").status(HttpStatus.BAD_REQUEST.value()).details(matme.getMessage())
                 .developerMessage(matme.getClass().getName()).timestamp(LocalDateTime.now()).build(),HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ExceptionDetails> handlerHttpMessageNotReadableException (HttpMessageNotReadableException hmnre){
+        return new ResponseEntity<>(ExceptionDetails.builder().title("Http Message Not Readable Exception," +
+                        " check the documentation").status(HttpStatus.BAD_REQUEST.value()).details(hmnre.getMessage())
+                .developerMessage(hmnre.getClass().getName()).timestamp(LocalDateTime.now()).build(),HttpStatus.BAD_REQUEST);
     }
 }
