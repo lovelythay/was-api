@@ -47,7 +47,10 @@ public class VehicleService {
     }
 
     public VehicleBodyResponse findById (Long id){
-
        return vehicleMapper.toVehicleBodyResponse(findByIdOrThrowResourceNotFoundException(id));
+    }
+
+    public List<VehicleBodyResponse> findByCompany (Long companyId){
+       return vehicleRepository.findAllByCompany(companyService.findByIdOrThrowResourceNotFoundException(companyId)).stream().map(vehicleMapper::toVehicleBodyResponse).toList();
     }
 }
