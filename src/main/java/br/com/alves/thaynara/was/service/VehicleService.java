@@ -2,6 +2,7 @@ package br.com.alves.thaynara.was.service;
 
 import br.com.alves.thaynara.was.domain.Company;
 import br.com.alves.thaynara.was.domain.Vehicle;
+import br.com.alves.thaynara.was.enums.VehicleStatus;
 import br.com.alves.thaynara.was.exception.DuplicateResourceException;
 import br.com.alves.thaynara.was.exception.ResourceNotFoundException;
 import br.com.alves.thaynara.was.mapper.VehicleMapper;
@@ -13,6 +14,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Locale;
 
 
 @Service
@@ -35,7 +37,7 @@ public class VehicleService {
             throw new DuplicateResourceException("Renavam already registered");
         }
 
-        return  vehicleMapper.toVehicleBodyResponse(vehicleRepository.save(vehicleMapper.toVehicle(vehiclePostBodyRequest,company)));
+        return vehicleMapper.toVehicleBodyResponse(vehicleRepository.save(vehicleMapper.toVehicle(vehiclePostBodyRequest, company)));
     }
 
     public List<VehicleBodyResponse> listAll (){
@@ -53,4 +55,8 @@ public class VehicleService {
     public List<VehicleBodyResponse> findByCompany (Long companyId){
        return vehicleRepository.findAllByCompany(companyService.findByIdOrThrowResourceNotFoundException(companyId)).stream().map(vehicleMapper::toVehicleBodyResponse).toList();
     }
+
+    public List<VehicleBodyResponse> findByStatus (VehicleStatus vehicleStatus) {
+       return vehicleRepository.findAllByStatus(vehicleStatus).stream().map(vehicleMapper::toVehicleBodyResponse).toList();
+   }
 }
