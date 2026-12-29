@@ -48,6 +48,6 @@ public class Vehicle {
     private Integer currentMileage;
 
     @ManyToOne()
-    @JoinColumn(name = "id_company", nullable = false)
+    @JoinColumn(name = "company_id", nullable = false)
     private Company company;
 }
