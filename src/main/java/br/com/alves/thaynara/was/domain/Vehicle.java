@@ -4,7 +4,6 @@ import br.com.alves.thaynara.was.enums.VehicleStatus;
 import br.com.alves.thaynara.was.enums.VehicleType;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
