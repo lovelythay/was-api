@@ -1,7 +1,9 @@
 package br.com.alves.thaynara.was.service;
 
 import br.com.alves.thaynara.was.domain.Company;
+import br.com.alves.thaynara.was.domain.Vehicle;
 import br.com.alves.thaynara.was.exception.DuplicateResourceException;
+import br.com.alves.thaynara.was.exception.ResourceNotFoundException;
 import br.com.alves.thaynara.was.mapper.VehicleMapper;
 import br.com.alves.thaynara.was.repository.VehicleRepository;
 import br.com.alves.thaynara.was.requests.vehicle.VehiclePostBodyRequest;
@@ -38,5 +40,14 @@ public class VehicleService {
 
     public List<VehicleBodyResponse> listAll (){
        return vehicleRepository.findAll().stream().map(vehicleMapper::toVehicleBodyResponse).toList();
+    }
+
+    Vehicle findByIdOrThrowResourceNotFoundException (Long id){
+       return vehicleRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Vehicle not found"));
+    }
+
+    public VehicleBodyResponse findById (Long id){
+
+       return vehicleMapper.toVehicleBodyResponse(findByIdOrThrowResourceNotFoundException(id));
     }
 }
