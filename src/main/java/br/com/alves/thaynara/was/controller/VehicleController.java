@@ -1,6 +1,7 @@
 package br.com.alves.thaynara.was.controller;
 
 import br.com.alves.thaynara.was.enums.VehicleStatus;
+import br.com.alves.thaynara.was.requests.vehicle.VehicleCurrentMileagePatchBodyRequest;
 import br.com.alves.thaynara.was.requests.vehicle.VehiclePostBodyRequest;
 import br.com.alves.thaynara.was.requests.vehicle.VehiclePutBodyRequest;
 import br.com.alves.thaynara.was.requests.vehicle.VehicleStatusPatchBodyRequest;
@@ -53,4 +54,11 @@ public class VehicleController {
     public ResponseEntity<VehicleBodyResponse> updateStatus (@PathVariable Long id, @RequestBody VehicleStatusPatchBodyRequest vehicleStatusPatchBodyRequest) {
         return ResponseEntity.ok(vehicleService.updateStatus(vehicleStatusPatchBodyRequest, id));
    }
+
+    @PatchMapping("/{id}/mileage")
+    public ResponseEntity<VehicleBodyResponse> updateCurrentMileage (@PathVariable Long id, @RequestBody VehicleCurrentMileagePatchBodyRequest vehicleCurrentMileagePatchBodyRequest) {
+        return ResponseEntity.ok(vehicleService.updateCurrentMileage(vehicleCurrentMileagePatchBodyRequest, id));
+    }
+
+
 }
