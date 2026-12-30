@@ -7,10 +7,7 @@ import br.com.alves.thaynara.was.exception.DuplicateResourceException;
 import br.com.alves.thaynara.was.exception.ResourceNotFoundException;
 import br.com.alves.thaynara.was.mapper.VehicleMapper;
 import br.com.alves.thaynara.was.repository.VehicleRepository;
-import br.com.alves.thaynara.was.requests.vehicle.VehicleCurrentMileagePatchBodyRequest;
-import br.com.alves.thaynara.was.requests.vehicle.VehiclePostBodyRequest;
-import br.com.alves.thaynara.was.requests.vehicle.VehiclePutBodyRequest;
-import br.com.alves.thaynara.was.requests.vehicle.VehicleStatusPatchBodyRequest;
+import br.com.alves.thaynara.was.requests.vehicle.*;
 import br.com.alves.thaynara.was.responses.VehicleBodyResponse;
 import br.com.alves.thaynara.was.util.DocumentFormatter;
 import lombok.RequiredArgsConstructor;
@@ -108,5 +105,23 @@ public class VehicleService {
         vehicle.setCurrentMileage(vehicleCurrentMileagePatchBodyRequest.currentMileage());
         return vehicleMapper.toVehicleBodyResponse(vehicleRepository.save(vehicle));
     }
+
+    public VehicleBodyResponse updateCompany(VehicleCompanyPatchBodyRequest vehicleCompanyPatchBodyRequest, Long id){
+
+       if (vehicleCompanyPatchBodyRequest.companyId() == null){
+           throw new BadRequestException("Company id is required");
+       }
+
+       Vehicle vehicle = findByIdOrThrowResourceNotFoundException(id);
+       Company company = companyService.findByIdOrThrowResourceNotFoundException(vehicleCompanyPatchBodyRequest.companyId());
+
+       if (company.equals(vehicle.getCompany())){
+           return vehicleMapper.toVehicleBodyResponse(vehicle);
+       }
+
+       vehicle.setCompany(company);
+       return vehicleMapper.toVehicleBodyResponse(vehicleRepository.save(vehicle));
+    }
+
 
 }
