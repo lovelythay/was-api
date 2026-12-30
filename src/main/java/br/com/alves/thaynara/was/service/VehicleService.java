@@ -115,7 +115,7 @@ public class VehicleService {
        Vehicle vehicle = findByIdOrThrowResourceNotFoundException(id);
        Company company = companyService.findByIdOrThrowResourceNotFoundException(vehicleCompanyPatchBodyRequest.companyId());
 
-       if (company.equals(vehicle.getCompany())){
+       if (company.getId().equals(vehicle.getCompany().getId())){
            return vehicleMapper.toVehicleBodyResponse(vehicle);
        }
 
