@@ -36,7 +36,7 @@ public class CompanyService {
         return this.companyRepository.findAll().stream().map(companyMapper::toCompanyBodyResponse).toList();
     }
 
-    private Company findByIdOrThrowResourceNotFoundException(Long id){
+    Company findByIdOrThrowResourceNotFoundException(Long id){
         return this.companyRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Company not found"));
     }
 

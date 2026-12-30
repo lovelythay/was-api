@@ -14,6 +14,7 @@ import br.com.alves.thaynara.was.responses.CompanyBodyResponse;
 @Mapper(componentModel = "spring")
 public abstract class CompanyMapper {
 
+    @Mapping(target = "cnpj", source = "cnpj", qualifiedByName = "unformatDocument")
     public abstract Company toCompany(CompanyPostBodyRequest companyPostBodyRequest);
 
     @Mapping(target = "cnpj", source = "cnpj", qualifiedByName = "formatDocument")
@@ -22,6 +23,11 @@ public abstract class CompanyMapper {
     @Named("formatDocument")
     String formatDocument(String document) {
         return DocumentFormatter.format(document);
+    }
+
+    @Named("unformatDocument")
+    String unformatDocument(String document) {
+        return DocumentFormatter.unformat(document);
     }
 
     @Mapping(target="cnpj", ignore = true)
