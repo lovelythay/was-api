@@ -123,5 +123,11 @@ public class VehicleService {
        return vehicleMapper.toVehicleBodyResponse(vehicleRepository.save(vehicle));
     }
 
+    public void delete (Long id){
+
+        Vehicle vehicle = findByIdOrThrowResourceNotFoundException(id);
+
+        this.vehicleRepository.delete(vehicle);
+    }
 
 }
