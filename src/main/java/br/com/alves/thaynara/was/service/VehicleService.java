@@ -9,7 +9,7 @@ import br.com.alves.thaynara.was.mapper.VehicleMapper;
 import br.com.alves.thaynara.was.repository.VehicleRepository;
 import br.com.alves.thaynara.was.requests.vehicle.*;
 import br.com.alves.thaynara.was.responses.VehicleBodyResponse;
-import br.com.alves.thaynara.was.util.DocumentFormatter;
+import br.com.alves.thaynara.was.util.PlateFormatter;
 import lombok.RequiredArgsConstructor;
 import br.com.alves.thaynara.was.exception.BadRequestException;
 import org.springframework.stereotype.Service;
@@ -29,11 +29,11 @@ public class VehicleService {
 
         Company company = companyService.findByIdOrThrowResourceNotFoundException(vehiclePostBodyRequest.companyId());
 
-        if (vehicleRepository.existsByPlate(DocumentFormatter.unformat(vehiclePostBodyRequest.plate()))){
+        if (vehicleRepository.existsByPlate(PlateFormatter.unformat(vehiclePostBodyRequest.plate()))){
             throw new DuplicateResourceException("Plate already registered");
         }
 
-        if (vehicleRepository.existsByRenavam(DocumentFormatter.unformat(vehiclePostBodyRequest.renavam()))){
+        if (vehicleRepository.existsByRenavam(vehiclePostBodyRequest.renavam())){
             throw new DuplicateResourceException("Renavam already registered");
         }
 
