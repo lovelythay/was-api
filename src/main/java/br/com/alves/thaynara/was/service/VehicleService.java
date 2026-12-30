@@ -9,13 +9,14 @@ import br.com.alves.thaynara.was.mapper.VehicleMapper;
 import br.com.alves.thaynara.was.repository.VehicleRepository;
 import br.com.alves.thaynara.was.requests.vehicle.VehiclePostBodyRequest;
 import br.com.alves.thaynara.was.requests.vehicle.VehiclePutBodyRequest;
+import br.com.alves.thaynara.was.requests.vehicle.VehicleStatusPatchBodyRequest;
 import br.com.alves.thaynara.was.responses.VehicleBodyResponse;
 import br.com.alves.thaynara.was.util.DocumentFormatter;
 import lombok.RequiredArgsConstructor;
+import br.com.alves.thaynara.was.exception.BadRequestException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Locale;
 
 
 @Service
@@ -66,6 +67,25 @@ public class VehicleService {
        Vehicle vehicle = findByIdOrThrowResourceNotFoundException(id);
 
        return vehicleMapper.toVehicleBodyResponse(vehicleRepository.save(vehicleMapper.updateVehicle(vehicle, vehiclePutBodyRequest)));
+    }
+
+    public VehicleBodyResponse updateStatus(VehicleStatusPatchBodyRequest vehicleStatusPatchBodyRequest, Long id){
+
+       if (vehicleStatusPatchBodyRequest.status() == null) {
+
+           throw new BadRequestException("Status is required");
+       }
+
+       Vehicle vehicle = findByIdOrThrowResourceNotFoundException(id);
+
+       if (vehicle.getStatus().equals(vehicleStatusPatchBodyRequest.status())){
+
+           return vehicleMapper.toVehicleBodyResponse(vehicle);
+       }
+
+       vehicle.setStatus(vehicleStatusPatchBodyRequest.status());
+       return vehicleMapper.toVehicleBodyResponse(vehicleRepository.save(vehicle));
+
     }
 
 }
