@@ -8,6 +8,7 @@ import br.com.alves.thaynara.was.exception.ResourceNotFoundException;
 import br.com.alves.thaynara.was.mapper.VehicleMapper;
 import br.com.alves.thaynara.was.repository.VehicleRepository;
 import br.com.alves.thaynara.was.requests.vehicle.VehiclePostBodyRequest;
+import br.com.alves.thaynara.was.requests.vehicle.VehiclePutBodyRequest;
 import br.com.alves.thaynara.was.responses.VehicleBodyResponse;
 import br.com.alves.thaynara.was.util.DocumentFormatter;
 import lombok.RequiredArgsConstructor;
@@ -58,5 +59,13 @@ public class VehicleService {
 
     public List<VehicleBodyResponse> findByStatus (VehicleStatus vehicleStatus) {
        return vehicleRepository.findAllByStatus(vehicleStatus).stream().map(vehicleMapper::toVehicleBodyResponse).toList();
-   }
+    }
+
+    public VehicleBodyResponse replace (VehiclePutBodyRequest vehiclePutBodyRequest, Long id){
+
+       Vehicle vehicle = findByIdOrThrowResourceNotFoundException(id);
+
+       return vehicleMapper.toVehicleBodyResponse(vehicleRepository.save(vehicleMapper.updateVehicle(vehicle, vehiclePutBodyRequest)));
+    }
+
 }
