@@ -101,6 +101,8 @@ public class VehicleService {
         if (vehicleCurrentMileagePatchBodyRequest.currentMileage() < vehicle.getCurrentMileage()){
 
             throw  new BadRequestException("The new mileage can't be lower than the current one");
+        } else if (vehicleCurrentMileagePatchBodyRequest.currentMileage().equals(vehicle.getCurrentMileage())){
+            return vehicleMapper.toVehicleBodyResponse(vehicle);
         }
 
         vehicle.setCurrentMileage(vehicleCurrentMileagePatchBodyRequest.currentMileage());
