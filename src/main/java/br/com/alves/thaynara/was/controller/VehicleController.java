@@ -39,8 +39,8 @@ public class VehicleController {
     }
 
     @GetMapping("/status")
-    public ResponseEntity<List<VehicleBodyResponse>> findByStatus(@RequestParam(required = true) VehicleStatus vehicleStatus){
-        return ResponseEntity.ok(vehicleService.findByStatus(vehicleStatus));
+    public ResponseEntity<List<VehicleBodyResponse>> findByStatus(@RequestParam(required = true) VehicleStatus status){
+        return ResponseEntity.ok(vehicleService.findByStatus(status));
     }
 
     @PutMapping("/{id}")
