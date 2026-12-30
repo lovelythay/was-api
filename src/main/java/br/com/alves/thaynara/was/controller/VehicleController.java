@@ -5,6 +5,7 @@ import br.com.alves.thaynara.was.requests.vehicle.*;
 import br.com.alves.thaynara.was.responses.VehicleBodyResponse;
 import br.com.alves.thaynara.was.service.VehicleService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -62,6 +63,10 @@ public class VehicleController {
         return ResponseEntity.ok(vehicleService.updateCompany(vehicleCompanyPatchBodyRequest, id));
     }
 
-
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete (@PathVariable Long id){
+        vehicleService.delete(id);
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    }
 
 }
