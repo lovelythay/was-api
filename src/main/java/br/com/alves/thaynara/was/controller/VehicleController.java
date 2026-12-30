@@ -2,6 +2,7 @@ package br.com.alves.thaynara.was.controller;
 
 import br.com.alves.thaynara.was.enums.VehicleStatus;
 import br.com.alves.thaynara.was.requests.vehicle.VehiclePostBodyRequest;
+import br.com.alves.thaynara.was.requests.vehicle.VehiclePutBodyRequest;
 import br.com.alves.thaynara.was.responses.VehicleBodyResponse;
 import br.com.alves.thaynara.was.service.VehicleService;
 import lombok.RequiredArgsConstructor;
@@ -40,5 +41,10 @@ public class VehicleController {
     @GetMapping("/status")
     public ResponseEntity<List<VehicleBodyResponse>> findByStatus(@RequestParam(required = true) VehicleStatus vehicleStatus){
         return ResponseEntity.ok(vehicleService.findByStatus(vehicleStatus));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<VehicleBodyResponse> replace (@PathVariable Long id,@RequestBody VehiclePutBodyRequest vehiclePutBodyRequest){
+        return ResponseEntity.ok(vehicleService.replace(vehiclePutBodyRequest, id));
     }
 }
