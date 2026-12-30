@@ -7,6 +7,7 @@ import br.com.alves.thaynara.was.exception.DuplicateResourceException;
 import br.com.alves.thaynara.was.exception.ResourceNotFoundException;
 import br.com.alves.thaynara.was.mapper.VehicleMapper;
 import br.com.alves.thaynara.was.repository.VehicleRepository;
+import br.com.alves.thaynara.was.requests.vehicle.VehicleCurrentMileagePatchBodyRequest;
 import br.com.alves.thaynara.was.requests.vehicle.VehiclePostBodyRequest;
 import br.com.alves.thaynara.was.requests.vehicle.VehiclePutBodyRequest;
 import br.com.alves.thaynara.was.requests.vehicle.VehicleStatusPatchBodyRequest;
@@ -86,6 +87,24 @@ public class VehicleService {
        vehicle.setStatus(vehicleStatusPatchBodyRequest.status());
        return vehicleMapper.toVehicleBodyResponse(vehicleRepository.save(vehicle));
 
+    }
+
+    public VehicleBodyResponse updateCurrentMileage (VehicleCurrentMileagePatchBodyRequest vehicleCurrentMileagePatchBodyRequest, Long id){
+
+        if (vehicleCurrentMileagePatchBodyRequest.currentMileage() == null) {
+
+            throw new BadRequestException("Current mileage is required");
+        }
+
+        Vehicle vehicle = findByIdOrThrowResourceNotFoundException(id);
+
+        if (vehicleCurrentMileagePatchBodyRequest.currentMileage() <= vehicle.getCurrentMileage()){
+
+            throw  new BadRequestException("The new mileage can't be lower than the current one");
+        }
+
+        vehicle.setCurrentMileage(vehicleCurrentMileagePatchBodyRequest.currentMileage());
+        return vehicleMapper.toVehicleBodyResponse(vehicleRepository.save(vehicle));
     }
 
 }
