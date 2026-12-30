@@ -98,7 +98,7 @@ public class VehicleService {
 
         Vehicle vehicle = findByIdOrThrowResourceNotFoundException(id);
 
-        if (vehicleCurrentMileagePatchBodyRequest.currentMileage() <= vehicle.getCurrentMileage()){
+        if (vehicleCurrentMileagePatchBodyRequest.currentMileage() < vehicle.getCurrentMileage()){
 
             throw  new BadRequestException("The new mileage can't be lower than the current one");
         }
